@@ -1,0 +1,12 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"extends": ["./node_modules/utilium/oxlint.json"],
+	"rules": {
+		"typescript/no-empty-object-type": [
+			"warn",
+			{
+				"allowInterfaces": "with-single-extends"
+			}
+		]
+	}
+}

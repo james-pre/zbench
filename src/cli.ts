@@ -182,7 +182,7 @@ if (!opts.quiet) reportEnvironment(cpu, mem, iterations ?? 5, warmup ?? 1, jobs)
 const repo = await repoRoot().catch(() => process.cwd());
 
 const refOptions = { cache, build: opts.build ?? suite.build, root: suite.root, rebuild: opts.rebuild };
-const prepared = new Array<Ref>(refNames.length);
+const prepared: Ref[] = [];
 
 // The working tree is used where it is, so the usual case has nothing to report and no job to run
 if (refNames.every(name => workingRefs.includes(name))) {
@@ -230,7 +230,7 @@ const queue: MatrixJob[] = [];
 // the machine idle while a slow one is still running
 for (const ref of prepared) for (const [test, flags] of plan) queue.push({ index: queue.length, ref, test, flags });
 
-const results = new Array<CaseResult[]>(queue.length);
+const results: CaseResult[][] = [];
 const comparing = prepared.length > 1;
 
 await io.jobs.runWithData<MatrixJob>(

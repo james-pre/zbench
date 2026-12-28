@@ -2,6 +2,7 @@
 !.vscode
 !.github
 !.gitignore
+!.oxlintrc.json
 !.prettierignore
 !.gitattributes
 node_modules

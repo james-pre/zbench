@@ -269,7 +269,7 @@ export function parseSuite(data: unknown, file: string): Suite {
 	try {
 		return toSuite(ConfigFile.parse(data), file);
 	} catch (e) {
-		// eslint-disable-next-line @typescript-eslint/only-throw-error
+		// oxlint-disable-next-line typescript/only-throw-error
 		throw io.errorText(e);
 	}
 }

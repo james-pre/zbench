@@ -32,7 +32,7 @@
 	"scripts": {
 		"format:check": "prettier --check .",
 		"format": "prettier --write .",
-		"lint": "tsc --noEmit && eslint src",
+		"lint": "tsc --noEmit && oxlint src",
 		"build": "tsc -b",
 		"test": "node --test test/**/*.test.ts",
 		"prepublishOnly": "npx tsc"
@@ -48,14 +48,12 @@
 	},
 	"homepage": "https://github.com/james-pre/zbench#readme",
 	"devDependencies": {
-		"@eslint/js": "^10.0.1",
 		"@types/node": "^26.0.0",
-		"eslint": "^10.1.0",
-		"globals": "^17.8.0",
+		"oxlint": "^1.100.0",
+		"oxlint-tsgolint": "^7.1.2000",
 		"prettier": "^3.2.5",
-		"typedoc": "^0.28.18",
-		"typescript": "^6.0.0",
-		"typescript-eslint": "^8.58.0"
+		"typedoc": "npm:typedoc-ts7@0.28.22",
+		"typescript": "^7.1.2"
 	},
 	"dependencies": {
 		"ioium": "^1.9.0",
